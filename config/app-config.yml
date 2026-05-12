@@ -1,0 +1,32 @@
+app:
+  name: devops-portfolio-app
+  version: "1.0.0"
+
+environments:
+  development:
+    debug: true
+    replicas: 1
+    server:
+      host: localhost
+      port: 8080
+
+  staging:
+    debug: false
+    replicas: 2
+    server:
+      host: staging.internal
+      port: 8080
+
+  production:
+    debug: false
+    replicas: 3
+    server:
+      host: 0.0.0.0
+      port: 8080
+
+scripts:
+  - name: sistema
+    schedule: "0 2 * * *"
+
+  - name: verificar-permisos
+    schedule: "0 * * * *"
